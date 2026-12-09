@@ -1,74 +1,45 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MONDE RÉEL</title>
+<title>MONDE RÉEL - YouTube</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#10131c;color:white;font-family:Arial}
-header{background:#171c2b;padding:20px;text-align:center}
-header h1{color:#38a5ff;margin:0}
-nav{display:flex;justify-content:space-around;padding:15px;background:#20283a}
-button{background:#1685e8;color:white;border:0;padding:12px 18px;border-radius:8px}
-main{padding:18px;max-width:650px;margin:auto}
-.card{background:#20283a;padding:15px;border-radius:12px;margin:15px 0}
-video{width:100%;border-radius:10px;background:#080a10}
-input{max-width:100%;margin:10px 0;color:white}
-#feed{margin-top:20px}
-</style>
-</head>
-<body>
-
-<header>
-<h1>🌍 MONDE RÉEL</h1>
-<p>Le monde partage ses moments ici !</p>
-</header>
-
-<nav>
-<span>🏠 Accueil</span>
-<span>🎬 Vidéos</span>
-<span>👤 Profil</span>
-</nav>
-
-<main>
-<div class="card">
-<h2>Publier une vidéo</h2>
-<p>Choisis une vidéo depuis ton téléphone.</p>
-<input type="file" id="videoFile" accept="video/*">
-<button onclick="publishVideo()">Publier</button>
-</div>
-
-<div id="feed">
-<div class="card">
-<h2>Bienvenue sur MONDE RÉEL</h2>
-<p>Découvre et partage tes vidéos !</p>
-</div>
-</div>
-</main>
-
-<script>
-function publishVideo(){
- const file=document.getElementById("videoFile").files[0];
- if(!file){
- alert("Choisis une vidéo !");
- return;
- }
- const url=URL.createObjectURL(file);
- const card=document.createElement("div");
- card.className="card";
- const video=document.createElement("video");
- video.src=url;
- video.controls=true;
- const title=document.createElement("p");
- title.textContent=file.name;
- card.appendChild(title);
- card.appendChild(video);
- document.getElementById("feed").prepend(card);
- document.getElementById("videoFile").value="";
-}
-</script>
-
-</body>
-</html>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Roboto,Arial}
+body{background:#0f0f0f;color:white}
+header{position:fixed;top:0;left:0;right:0;height:56px;background:#0f0f0f;display:flex;align-items:center;gap:15px;padding:0 15px;z-index:100}
+.logo{font-size:20px;font-weight:900;cursor:pointer;white-space:nowrap}
+.logo span{color:red}
+.search{flex:1;display:flex;max-width:600px;margin:0 auto}
+.search input{flex:1;background:#121212;border:1px solid #333;padding:10px 15px;color:white;border-radius:20px 0 0 20px;outline:none}
+.search button{background:#222;border:1px solid #333;padding:10px 20px;border-radius:0 20px 20px 0;cursor:pointer;font-size:16px}
+.iconBtn{background:#222;border:none;color:white;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px}
+.main{display:flex;padding-top:56px}
+.sidebar{width:200px;min-height:100vh;padding:15px 10px;position:fixed;left:0;top:56px;background:#0f0f0f}
+.sidebar div{padding:10px 12px;border-radius:10px;cursor:pointer}
+.sidebar div:hover,.sidebar div.active{background:#272727}
+.sidebar b{font-size:12px;color:#aaa}
+.content{flex:1;margin-left:200px;padding:15px}
+.chips{display:flex;gap:8px;overflow:auto;padding-bottom:10px}
+.chips span{background:#272727;padding:7px 12px;border-radius:8px;white-space:nowrap;cursor:pointer;font-size:14px}
+.chips span.active{background:white;color:black}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px}
+.card{cursor:pointer}
+.card video,.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#222}
+.card h3{font-size:15px;margin:8px 0 4px}
+.card p{font-size:13px;color:#aaa}
+.postBox{background:#1a1a1a;padding:15px;border-radius:12px;margin-bottom:15px}
+.postBox input{width:100%;padding:10px;margin:5px 0;background:#222;border:1px solid #333;color:white;border-radius:8px}
+.btnRed{background:red;color:white;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;cursor:pointer}
+#watchPage{display:none;padding:15px;margin-left:200px;margin-top:56px}
+.watchFlex{display:flex;gap:20px;flex-wrap:wrap}
+.watchMain{flex:2;min-width:300px}
+.watchSide{flex:1;min-width:250px}
+.watchMain video{width:100%;border-radius:12px;background:black}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.actions button{background:#272727;color:white;border:none;padding:8px 14px;border-radius:20px;cursor:pointer}
+.actions button.active{background:white;color:black}
+.subBtn{background:white;color:black!important;font-weight:bold}
+.commentBox{display:flex;gap:10px;margin-top:15px}
+.commentBox input{flex:1;background:transparent;border:none;border-bottom:1px solid #333;color:white;padding:8px;outline:none}
+.notifBox
